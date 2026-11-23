@@ -7,7 +7,7 @@ import { getThoughts, getProjects } from "../lib/content";
 import { SITE } from "../../site.config.ts";
 
 const thoughts = (await getThoughts()).slice(0, 3);
-const projects = (await getProjects()).filter((p) => p.data.featured).slice(0, 3);
+const projects = (await getProjects()).filter((p) => p.data.featured).slice(0, 4);
 ---
 <Base>
   <h1 class="sr-only">{SITE.name}</h1>
