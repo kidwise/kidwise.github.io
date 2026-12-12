@@ -10,6 +10,12 @@ const thoughts = defineCollection({
     summary: z.string().optional(),
     tags: z.array(z.string()).default([]),
     draft: z.boolean().default(false),
+    /** Optional picture shown under the title, in public/, e.g. "/thoughts/my-post.jpg" */
+    cover: z.string().optional(),
+    /** Optional picture shown in dark mode instead */
+    coverDark: z.string().optional(),
+    /** What the picture shows, for people who can't see it */
+    coverAlt: z.string().default(""),
   }),
 });
 

@@ -174,6 +174,7 @@ a.tag:hover { color: var(--moss-strong); }
 .prose { font-size: 1.125rem; line-height: 1.8; color: var(--ink-soft); }
 .prose > * + * { margin-top: 1.2em; }
 .prose p { margin: 0; }
+.prose > * + p { margin-top: 1.2em; }   /* the reset above would otherwise cancel paragraph spacing */
 .prose h2 { font-size: 1.75rem; margin-top: 2.4em; color: var(--ink); }
 .prose h3 { font-size: 1.35rem; margin-top: 2em; color: var(--ink); }
 .prose a { color: var(--ink); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--moss) 50%, transparent); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }

@@ -13,9 +13,9 @@ export async function getStaticPaths() {
 interface Props { post: Thought; newer?: Thought; older?: Thought }
 const { post, newer, older } = Astro.props;
 const { Content } = await render(post);
-const { title, date, summary, tags } = post.data;
+const { title, date, summary, tags, cover, coverDark, coverAlt } = post.data;
 ---
-<Base title={title} description={summary} type="article" publishedTime={date}>
+<Base title={title} description={summary} type="article" publishedTime={date} image={cover}>
   <article class="frame">
     <header class="measure post-head">
       <a class="quiet-link back" href="/thoughts/">← Thoughts</a>
@@ -27,6 +27,12 @@ const { title, date, summary, tags } = post.data;
       </p>
       {tags.length > 0 && <p class="tags">{tags.map((t) => <a class="tag" href={`/thoughts/tags/${tagSlug(t)}/`}>{t}</a>)}</p>}
     </header>
+    {cover && (
+      <figure class="measure cover">
+        <img class:list={[{ "has-dark": coverDark }]} src={cover} alt={coverAlt} width="1600" height="1000" decoding="async" />
+        {coverDark && <img class="cover-dark" src={coverDark} alt={coverAlt} width="1600" height="1000" decoding="async" />}
+      </figure>
+    )}
     <div class="measure prose"><Content /></div>
 
     {(older || newer) && (
@@ -46,6 +52,18 @@ const { title, date, summary, tags } = post.data;
   .meta { display: flex; gap: 0.6rem; color: var(--muted); font-size: 0.9rem; margin: 1.25rem 0 0; }
   .tags { display: flex; gap: 0.4rem; flex-wrap: wrap; margin: 1rem 0 0; }
   .post-head { padding-bottom: 2.5rem; margin-bottom: 2.5rem; border-bottom: 1px solid var(--line); }
+  .cover {
+    margin-block: 0 2.75rem; border-radius: var(--radius); overflow: hidden;
+    background: var(--paper-raised); border: 1px solid var(--line); aspect-ratio: 16 / 10;
+  }
+  .cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .cover .cover-dark { display: none; }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme="light"])) .cover .has-dark { display: none; }
+    :global(:root:not([data-theme="light"])) .cover .cover-dark { display: block; }
+  }
+  :global(:root[data-theme="dark"]) .cover .has-dark { display: none; }
+  :global(:root[data-theme="dark"]) .cover .cover-dark { display: block; }
   .pager { display: flex; justify-content: space-between; gap: 2rem; margin-top: 4.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
   .pager a { display: flex; flex-direction: column; gap: 0.2rem; text-decoration: none; font-family: var(--font-serif); font-size: 1.15rem; max-width: 48%; transition: color .3s var(--ease); }
   .pager a:hover { color: var(--moss-strong); }

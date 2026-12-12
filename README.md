@@ -20,6 +20,9 @@ date: 2026-11-15
 summary: "One line shown in lists and RSS."
 tags: ["notes"]
 draft: false        # true = only visible in `npm run dev`
+cover: "/thoughts/my-post.jpg"             # optional picture under the title (in public/); also the share image
+coverDark: "/thoughts/my-post-night.jpg"   # optional, shown in dark mode instead
+coverAlt: "What the picture shows"
 ---
 ```
 
